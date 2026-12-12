@@ -1,0 +1,9 @@
+{
+	"applicant_name": "Asha Rao",
+	"pan": "ABCDE1234F",
+	"age": 32,
+	"monthly_income": 100000,
+	"loan_amount": 600000,
+	"tenure_months": 24,
+	"existing_emis": [10000]
+}
