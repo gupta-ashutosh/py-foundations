@@ -15,7 +15,15 @@ def main():
     #        shopkeeper="Michael Palin",
     #        client="John Cleese",
     #        sketch="Cheese Shop Sketch")
-    list_comprehension(3)
+    # list_comprehension(3)
+    print(check_pan("abcde1234f"))
+
+def check_pan(pan):
+    if len(pan) != 10:
+        return False
+    any_lower = any(ch.islower() for ch in pan[0:6])
+    any_lower = any_lower and pan[-1].islower()
+    return not any_lower and pan[0:6].isalpha() and pan[6:10].isdigit() and pan[-1].isalpha()
 
 def list_comprehension(x):
     a = list(map(lambda x: x**2, range(5)))
@@ -50,7 +58,7 @@ def cheeseshop(kind, *a, **b):
 #     L = [n]
 
 
-    
+
 
 
 
