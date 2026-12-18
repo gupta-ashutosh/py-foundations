@@ -16,22 +16,22 @@ def even_numbers(nums: list) -> list:
 def word_count(sentence: str) -> dict:
     """Q2. How often each word appears, ignoring case. Words are split on spaces."""
     sentence_list = sentence.lower().strip().split()
-    dict = {}
+    d = {}
     for word in sentence_list:
-        if word not in dict:
-            dict[word] = 0
-        dict[word] += 1
-    return dict
+        if word not in d:
+            d[word] = 0
+        d[word] += 1
+    return d
 
 
 def dedupe_keep_order(items: list) -> list:
     """Q3. Remove duplicates, keep the first occurrence of each, in original order."""
-    dict = {}
+    d = {}
     for item in items:
-        if item in dict:
+        if item in d:
             continue
-        dict[item]= 1
-    return list(dict)
+        d[item]= 1
+    return list(d)
 
 
 def merge_amounts(a: dict, b: dict) -> dict:
@@ -97,49 +97,49 @@ def total_amount(path) -> float:
     try:
         with open(path, "r") as f:
             data = json.load(f)
-            sum = 0
+            amount_sum = 0
             for d in data:
-                sum += d.get("amount", 0)
-            return sum
+                amount_sum += d.get("amount", 0)
+            return amount_sum
     except FileNotFoundError as ex:
         print(ex)
-        return 0
+        raise
     except json.JSONDecodeError as ex:
         print(ex)
-        return 0
+        raise
     except ValueError as ex:
         print(ex)
-        return 0
+        raise
     except OSError as ex:
         print(ex)
-        return 0
+        raise
 
 
 def to_number(text: str, default=0):
+    import math
     """Q9. "42" -> 42 (int), "3.5" -> 3.5 (float), anything else -> default."""
     if not isinstance(text, str):
         return default
     cleaned = text.strip()
-
     try:
         trying_int = int(cleaned)
         return trying_int
-    except:
+    except ValueError:
         pass
 
     try:
         trying_float = float(cleaned)
         return trying_float
-    except:
-        pass
-    return default
+    except ValueError:
+        return default
+    
 
 
 def check_loan_amount(amount: float) -> float:
     """Q10a. Return amount if it is 0 or more, else raise ValueError."""
     
     if amount < 0:
-        raise ValueError("error: Negative amount not allowed")
+        raise ValueError("Negative amount not allowed")
     return amount
 
 

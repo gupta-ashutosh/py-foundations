@@ -121,3 +121,8 @@ dict => key, value pair, key only immutables no mutable keys like list allowed
 1. Confusion in slicing of list
 2. why functions share mutatble arguments
 3. What are concepts of local varibale listing and how it is managed in case of recursive calls
+
+### Flashcards
+
+- try catch in multiple level
+- identifying if a string is int or float
