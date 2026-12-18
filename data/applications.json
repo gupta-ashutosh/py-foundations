@@ -1,0 +1,37 @@
+[
+	{
+		"id": "A1",
+		"applicant_name": "Asha",
+		"amount": 200000,
+		"tenure_months": 24,
+		"monthly_income": 60000
+	},
+	{
+		"id": "A2",
+		"applicant_name": "Ravi",
+		"amount": 50000,
+		"tenure_months": 12,
+		"monthly_income": 35000
+	},
+	{
+		"id": "A3",
+		"applicant_name": "",
+		"amount": 5000,
+		"tenure_months": 12,
+		"monthly_income": 40000
+	},
+	{
+		"id": "A4",
+		"applicant_name": "Meena",
+		"amount": "100000",
+		"tenure_months": 120,
+		"monthly_income": 0
+	},
+	{
+		"id": "A1",
+		"applicant_name": "Asha",
+		"amount": 200000,
+		"tenure_months": 24,
+		"monthly_income": 60000
+	}
+]

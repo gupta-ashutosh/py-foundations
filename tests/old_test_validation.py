@@ -3,7 +3,7 @@ import json
 import pytest
 
 from cli import main
-from validator import ApplicationLoadError, load_application, validate_application
+from validation import ApplicationLoadError, load_application, validate_application
 
 VALID = {
     "applicant_name": "Asha Rao",

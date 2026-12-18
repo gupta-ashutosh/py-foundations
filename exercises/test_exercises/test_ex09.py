@@ -1,6 +1,7 @@
 import json
 from ex09_read_and_write_json_to_file import file_operator, read_from_file
-path = "testdata.json"
+from pathlib import Path
+path = str(Path(__file__).resolve().parent.parent / "testdata.json")
 data = {
     "applicant_name": "test kumar",
     "pan": "A1234A",

@@ -20,7 +20,7 @@ def read_from_file(path: str) -> list:
 
 def write_to_file(path: str, data: list):
     try:
-        with open('testdata.json', 'w') as f:
+        with open(path, 'w') as f:
             json.dump(data, f, indent=2)
         
     except FileNotFoundError as ex:
