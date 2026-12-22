@@ -1,6 +1,6 @@
 # tests/test_loader.py
 import pytest
-from loader import load_applications
+from loankit.loader import load_applications
 
 
 def test_loads_a_list(tmp_path):

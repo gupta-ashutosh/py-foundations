@@ -232,5 +232,14 @@
     "loan_amount": 22222600000,
     "tenure_months": 6,
     "existing_emis": []
+  },
+  {
+    "applicant_name": "test kumar",
+    "pan": "A1234A",
+    "age": 33,
+    "monthly_income": 11900000,
+    "loan_amount": 22222600000,
+    "tenure_months": 6,
+    "existing_emis": []
   }
 ]
