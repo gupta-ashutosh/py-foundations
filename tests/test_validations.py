@@ -1,5 +1,5 @@
 # tests/test_validations.py
-from validations import validate_application, validate_all
+from loankit.validations import validate_application, validate_all
 
 GOOD = {"id": "A1", "applicant_name": "Asha", "amount": 200000,
         "tenure_months": 24, "monthly_income": 60000}
