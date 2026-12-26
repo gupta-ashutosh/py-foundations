@@ -1,48 +1,34 @@
-# from dataclasses import dataclass, asdict, astuple
+from dataclasses import dataclass, asdict, astuple, fields, MISSING
+from loankit.models import LoanApplication, InvalidApplication
+from loankit.validations import Validator
+@dataclass
+class Employee:
+    ID: int
+    name: str
+    phone: str
+    orgname: str = "Meta"
 
-# @dataclass
-# class Employee:
-#     ID: int
-#     name: str
-#     phone: str
-#     orgname: str = "Meta"
+    @classmethod
+    def from_dict(cls, raw: dict):
+        err = []
+        required_fields = [f.name for f in fields(cls) if f.default is MISSING and f.default_factory is MISSING]
+        missing_fields = list(set(raw) - set(required_fields))
+        if len(missing_fields) > 0:
+            err = [f"{mf} is missing from the data" for mf in missing_fields]
+        else:
+            print(cls(**raw))
+        print(err)
 
-#     def __init__(self, ID, name, phone):
-#         self.ID = ID
-#         self.name = name
-#         self.phone = phone
+# Employee.from_dict({"ID": 2, "name": "Sanjay", "phone": "2411"})
 
-# emp = Employee(1, "ashutosh", "1234")
-# print(asdict(emp))
+try:
 
-# print(emp.__repr__())
+    GOOD = {"id": "A1", "applicant_name": "Asha", "amount": 9999,
+        "tenure_months": 24, "monthly_income": 60000}
+    l1 = LoanApplication.from_dict(GOOD)
+    validator = Validator()
+    errors = validator.validate_application(GOOD)
+    print(errors)
+except InvalidApplication as ex:
+    print(ex)
 
-
-class A:
-    id = "123"
-    def __init__(self, name):
-        self.name = name
-A.address = "pune"
-
-a1 = A("rahul")
-a2 = A("ajay")
-a1.address = "mumbai"
-
-# print(a1.__dict__)
-# print(a2.__dict__)
-# print(A.__dict__)
-
-
-class B(A):
-    location = "charholi"
-    
-
-b = B("derived")
-# print(b.id)
-# print(b.address)
-# B.id = "456"
-# print(A.__dict__)
-# print(B.__dict__)
-a3 = A("Piyush")
-
-print(a3.location)

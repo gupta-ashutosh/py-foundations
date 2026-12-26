@@ -2,14 +2,14 @@
 	{
 		"id": "A1",
 		"applicant_name": "Asha",
-		"amount": 200000,
+		"amount": 0,
 		"tenure_months": 24,
 		"monthly_income": 60000
 	},
 	{
 		"id": "A2",
 		"applicant_name": "Ravi",
-		"amount": 50000,
+		"amount": 5000,
 		"tenure_months": 12,
 		"monthly_income": 35000
 	},

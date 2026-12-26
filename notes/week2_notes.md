@@ -171,15 +171,9 @@ class derived(base):
 - methods provided with dataclasses: custom methods can be addes in dataclasses, **init**, **repr** etc are provided with the dataclasses
 - inheritence in dataclasses: inheritence is allowed with dataclasses, only problem comes in case of default argumemts in base class and in derived class no default arguments are used
 
-logging
+### logging
 
 - basic use
 - log levels
 - configure log
 - custom logs
-
-### logging
-
-### pytest: fixture
-
-### pytest: parametrize
