@@ -1,7 +1,11 @@
 """Usage: python cli.py <file path>"""
 import sys
-from loader import load_applications
-from validations import validate_all
+import logging
+from .loader import load_applications
+from .validations import Validator
+
+
+logger = logging.getLogger(__name__)
 
 def main(argv: list[str]) -> int:
     """Validate every *.json file in argv[0], in name order.
@@ -12,17 +16,20 @@ def main(argv: list[str]) -> int:
     2 if the arguments are wrong or the folder does not exist.
     """
     if len(argv) == 0:
+        logger.warning("Empty data")
         return 2
     try:
         path = argv[0]
         apps = load_applications(path)
-        print(apps)
-        report = validate_all(apps)
+        # print(apps)
+        validator = Validator(min_amount=50000, max_tenure=60)
+        report = validator.validate_all(apps)
+        # print("=============", report)
         print()
         print(f"Valid Count: {len(report['valid'])} and Invalid Count: {len(report['invalid'])}")
         if len(report.get("invalid")) > 0:
             for invalid in report["invalid"]:
-                print(f"{invalid['id']} \n{invalid['errors']}")
+                print(f"{invalid.get('id')} \n{invalid['errors']}")
             return 1
         if len(report.get("valid")) > 0:
             return 0
@@ -39,5 +46,5 @@ def main(argv: list[str]) -> int:
     
 
 
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+# if __name__ == "__main__":
+#     sys.exit(main(sys.argv[1:]))
