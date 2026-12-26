@@ -22,7 +22,7 @@ def main(argv: list[str]) -> int:
         path = argv[0]
         apps = load_applications(path)
         # print(apps)
-        validator = Validator(min_amount=50000, max_tenure=60)
+        validator = Validator(min_amount=30000, max_tenure=60)
         report = validator.validate_all(apps)
         # print("=============", report)
         print()
