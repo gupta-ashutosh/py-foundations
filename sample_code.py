@@ -23,12 +23,21 @@ class Employee:
 
 try:
 
-    GOOD = {"id": "A1", "applicant_name": "Asha", "amount": 9999,
-        "tenure_months": 24, "monthly_income": 60000}
-    l1 = LoanApplication.from_dict(GOOD)
-    validator = Validator()
-    errors = validator.validate_application(GOOD)
-    print(errors)
+    # GOOD = {"id": "A1", "applicant_name": "Asha", "amount": 9999,
+    #     "tenure_months": 24, "monthly_income": 60000}
+    # l1 = LoanApplication.from_dict(GOOD)
+    # validator = Validator()
+    # errors = validator.validate_application(GOOD)
+    # print(errors)
+    # aa = LoanApplication.from_dict({"id": "A1", "applicant_name": "Asha", "amount": 200000,
+    #    "tenure_months": 24, "monthly_income": True})
+    # print(aa)
+    RAW = {"id": "A1", "applicant_name": "Asha", "amount": 200000,
+       "tenure_months": 24, "monthly_income": 60000}
+    result = Validator().validate_all([RAW, {**RAW, "id": "A2", "amount": 1},
+                                           {"id": "A3"}])
+    print("validrecords ", result["valid"])
+    
 except InvalidApplication as ex:
     print(ex)
 

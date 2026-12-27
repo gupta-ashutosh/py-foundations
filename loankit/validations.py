@@ -12,15 +12,16 @@ from .models import InvalidApplication, LoanApplication, is_null_and_empty, _val
 
 logger = logging.getLogger(__name__)
 class Validator:
-    def __init__(self, min_amount: int = 10000, max_tenure: int = 84):
+    def __init__(self, min_amount: int = 10000, max_amount:int = 2500000, max_tenure: int = 84, min_tenure:int = 6):
         self.min_amount = min_amount
         self.max_tenure = max_tenure
+        self.max_amount = max_amount
+        self.min_tenure = min_tenure
 
-    def errors_for(self, app: dict) -> list:
+    def errors_for(self, app: LoanApplication) -> list:
         """Return error messages; an empty list means valid."""
         amount = app.amount
         tenure_months = app.tenure_months
-        monthly_income = app.monthly_income
         issues = []
         amount_issues = self.validate_amount(amount)
         if not amount_issues[0]:
@@ -43,7 +44,7 @@ class Validator:
             try:
                 app = LoanApplication.from_dict(data)
             except InvalidApplication as ex:
-                logger.warning(f"Invalid record for id {data.get('id')}")
+                logger.warning("Invalid record for %s", data.get('id'))
                 invalid.append({"id": data.get("id"), "errors": ex.errors})
                 continue
 
@@ -51,13 +52,13 @@ class Validator:
             issues = self.errors_for(app)
             if isinstance(id, str):
                 if id in seen:
-                    logger.warning(f"Duplicate record for id {data.get('id')}")
+                    logger.warning("Duplicate record for id %s", data.get('id'))
                     issues.append("id: Duplicate ID")
                 seen.add(id)
             if len(issues) == 0:
                 valid.append(app)
             else:
-                logger.warning(f"Invalid record for id {app.id}")
+                logger.warning("Invalid record for %s", {app.id})
                 invalid.append({"id": app.id, "errors": issues})
         return {"valid": valid, "invalid": invalid}
 
@@ -98,12 +99,12 @@ class Validator:
         
 
     def validate_amount(self, value: int) -> tuple:
-        if value < self.min_amount:
+        if value < self.min_amount or value > self.max_amount:
             return (False, "Loan amount need to be in valid limit")
         return (True, "")
 
     def validate_tenure_months(self, value: int) -> tuple:
-        if value > self.max_tenure:
+        if value > self.max_tenure or value < self.min_tenure:
             return (False, "Tenure need to be in valid range")
         return (True, "")
         

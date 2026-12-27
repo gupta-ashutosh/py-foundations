@@ -1,9 +1,4 @@
-import logging
 from dataclasses import dataclass, fields, MISSING
-
-
-logging.basicConfig(level=logging.DEBUG, format="%(levelname)s:%(name)s:%(message)s")
-
 
 def is_null_and_empty(value) -> bool:
     return value is None or value == ""
@@ -27,8 +22,10 @@ def _validate_applicant_name(value: str) -> tuple:
 
 def _validate_income(value: int) -> tuple:
     if is_null_and_empty(value):
-        return (False, "monthly_income is either Null of empty")
-    if isinstance(value, bool) or not isinstance(value, (int, float)): 
+        return (False, "monthly_income is either Null or empty")
+    if isinstance(value, bool):
+        return (False, "monthly_income is Invalid monthly, Income need to be a valid number")
+    if not isinstance(value, (int, float)): 
         return (False, "monthly_income is Invalid monthly, Income need to be a valid number")
     if int(value) <= 0:
         return (False, "monthly_income is invalid, Monthly income can not be negative")
@@ -36,8 +33,8 @@ def _validate_income(value: int) -> tuple:
     
 def _validate_amount(value: int) -> tuple:
     if is_null_and_empty(value):
-        return (False, "amount is either Null of empty")
-    if not isinstance(value, int):
+        return (False, "amount is either Null or empty")
+    if not isinstance(value, (int, float)):
         return (False, "amount is invalid")
     if value <= 0:
         return (False, "amount can not be below 0")
@@ -45,7 +42,7 @@ def _validate_amount(value: int) -> tuple:
 
 def _validate_tenure(value: int) -> tuple:
     if is_null_and_empty(value):
-        return (False, "tenure_months is Null of empty")
+        return (False, "tenure_months is Null or empty")
     if not isinstance(value, int):
         return (False, "tenure_months is Invalid")
     return (True, "")
@@ -95,7 +92,8 @@ class LoanApplication:
             ok, err = _validate_tenure(raw.get("tenure_months"))
             if not ok:
                 errors.append(err)
-        if len(errors) > 0: raise InvalidApplication(errors)
+        if len(errors) > 0: 
+            raise InvalidApplication(errors)
 
         field_names = {f.name for f in fields(cls)}
         filtered = {k:v for k,v in raw.items() if k in field_names}
