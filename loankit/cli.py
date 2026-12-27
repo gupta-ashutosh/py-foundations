@@ -35,13 +35,13 @@ def main(argv: list[str]) -> int:
             return 0
         return 1
     except FileNotFoundError as e:
-        print(f"File not found {e.filename}")
+        print(f"Invalid file {path}")
         return 2
     except OSError as e:
         print(f"Invalid filename or filepath {e.filename}")
         return 2
     except ValueError as e:
-        print(f"Invalid json data in {e.filename}")
+        print(f"Invalid json data {path}")
         return 2
     
 
