@@ -1,1 +1,7 @@
-{}
+[
+	{ "id": "A1", "status": "approved", "amount": 200000 },
+	{ "id": "A2", "status": "approved", "amount": "150000" },
+	{ "id": "A3", "status": "rejected", "amount": 50000 },
+	{ "id": "A4", "status": "approved", "amount": "1,20,000" },
+	{ "id": "A5", "status": "pending" }
+]
